@@ -1,0 +1,236 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Green Earth Studio - Save Trees Poster Creator</title>
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Lato:ital,wght@0,300;0,400;0,700;1,400&family=Montserrat:wght@700;800;900&family=Open+Sans:wght@400;600;700&family=Poppins:wght@500;600;700&display=swap" rel="stylesheet">
+  <!-- Stylesheets -->
+  <link rel="stylesheet" href="style.css">
+  <!-- html2canvas and jsPDF CDNs -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+</head>
+<body>
+  <div class="app-container">
+    <!-- Header -->
+    <header class="app-header">
+      <div class="header-logo">
+        <svg viewBox="0 0 24 24" width="32" height="32" class="logo-icon">
+          <path fill="#1B5E20" d="M12,2A10,10 0 0,0 2,12A10,10 0 0,0 12,22A10,10 0 0,0 22,12A10,10 0 0,0 12,2M12,4A8,8 0 0,1 20,12C20,13.62 19.5,15.14 18.69,16.4L16.4,12.5C16.8,11.83 17,11.08 17,10.25A5,5 0 0,0 12,5.25C10.75,5.25 9.61,5.7 8.74,6.46L6.5,4.72C7.94,3.64 9.89,3 12,3M12,17.25C13.25,17.25 14.39,16.8 15.26,16.04L17.5,17.78C16.06,18.86 14.11,19.5 12,19.5A8,8 0 0,1 4,12C4,10.38 4.5,8.86 5.31,7.6L7.6,11.5C7.2,12.17 7,12.92 7,13.75A5,5 0 0,0 12,17.25Z" />
+        </svg>
+        <span>GreenEarth <span class="accent">Studio</span></span>
+      </div>
+      <div class="header-title">Save Trees Campaign Poster Designer</div>
+    </header>
+
+    <!-- Main Workspace -->
+    <main class="app-main">
+      <!-- Left Panel: Controls & Customization -->
+      <section class="controls-panel">
+        <div class="panel-header">
+          <h2>Design Controls</h2>
+        </div>
+
+        <div class="control-sections">
+          <!-- Text Customization Section -->
+          <div class="control-section">
+            <h3>Campaign Typography</h3>
+            
+            <div class="control-group">
+              <label for="input-headline">Headline</label>
+              <input type="text" id="input-headline" class="form-control" value="SAVE TREES" maxlength="25">
+            </div>
+
+            <div class="control-group">
+              <label for="input-subheadline">Subheadline</label>
+              <input type="text" id="input-subheadline" class="form-control" value="Every Tree Counts, Every Action Matters" maxlength="60">
+            </div>
+
+            <div class="control-group">
+              <label for="input-body">Body Copy</label>
+              <textarea id="input-body" class="form-control" rows="5">Trees provide oxygen, reduce pollution, protect wildlife, and help fight climate change. Plant a tree today to create a greener tomorrow.</textarea>
+            </div>
+
+            <div class="control-group">
+              <label for="input-cta">Call-to-Action (CTA)</label>
+              <input type="text" id="input-cta" class="form-control" value="🌱 Plant a Tree Today!" maxlength="80">
+            </div>
+          </div>
+
+          <!-- Color Customization Section -->
+          <div class="control-section">
+            <h3>Theme Color Palette (Locked)</h3>
+            <div class="palette-display">
+              <div class="color-swatch" style="background-color: #1B5E20;" title="Dark Green (#1B5E20)">
+                <span class="color-hex">#1B5E20</span>
+                <span class="color-name">D-Green</span>
+              </div>
+              <div class="color-swatch" style="background-color: #388E3C;" title="Green (#388E3C)">
+                <span class="color-hex">#388E3C</span>
+                <span class="color-name">Green</span>
+              </div>
+              <div class="color-swatch" style="background-color: #5D4037;" title="Brown (#5D4037)">
+                <span class="color-hex">#5D4037</span>
+                <span class="color-name">Brown</span>
+              </div>
+              <div class="color-swatch" style="background-color: #FFFFFF; border: 1px solid #ddd; color: #1B5E20;" title="White (#FFFFFF)">
+                <span class="color-hex">#FFFFFF</span>
+                <span class="color-name">White</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Elements Visibility Section -->
+          <div class="control-section">
+            <h3>Visual Layer Settings</h3>
+            
+            <div class="checkbox-group">
+              <label class="checkbox-container">
+                <input type="checkbox" id="toggle-tree" checked>
+                <span class="checkmark"></span>
+                Show Tree Illustration
+              </label>
+            </div>
+
+            <div class="checkbox-group">
+              <label class="checkbox-container">
+                <input type="checkbox" id="toggle-birds" checked>
+                <span class="checkmark"></span>
+                Show Birds in Flight
+              </label>
+            </div>
+
+            <div class="checkbox-group">
+              <label class="checkbox-container">
+                <input type="checkbox" id="toggle-leaves" checked>
+                <span class="checkmark"></span>
+                Show Leaves around Headline
+              </label>
+            </div>
+
+            <div class="checkbox-group">
+              <label class="checkbox-container">
+                <input type="checkbox" id="toggle-forest" checked>
+                <span class="checkmark"></span>
+                Show Forest Background (Hills)
+              </label>
+            </div>
+
+            <div class="checkbox-group">
+              <label class="checkbox-container">
+                <input type="checkbox" id="toggle-icons" checked>
+                <span class="checkmark"></span>
+                Show Eco Icons & Saplings
+              </label>
+            </div>
+
+            <div class="checkbox-group">
+              <label class="checkbox-container">
+                <input type="checkbox" id="toggle-cta" checked>
+                <span class="checkmark"></span>
+                Show CTA Button
+              </label>
+            </div>
+          </div>
+
+          <!-- Export Actions -->
+          <div class="control-section export-section">
+            <h3>Export Campaign Material</h3>
+            <div class="export-buttons">
+              <button id="btn-export-png" class="btn btn-primary btn-export">
+                <svg width="18" height="18" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="2">
+                  <path d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4"></path>
+                </svg>
+                Download High-Res PNG
+              </button>
+              <button id="btn-export-pdf" class="btn btn-secondary btn-export">
+                <svg width="18" height="18" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="2">
+                  <path d="M12 10v6m0 0l-3-3m3 3l3-3m2 8H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"></path>
+                </svg>
+                Export High-Res PDF
+              </button>
+            </div>
+            <p class="export-note">PNG matches the official 1080 × 1080 px social media size. PDF provides a high-quality print version.</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- Right Panel: Workspace (Live Poster Preview) -->
+      <section class="workspace-panel">
+        <div class="panel-header">
+          <h2>Live Preview</h2>
+          <span class="dimensions-badge">1080 × 1080 px</span>
+        </div>
+        <div class="poster-viewport-container">
+          <div class="poster-viewport-wrapper" id="poster-wrapper">
+            <div class="poster-viewport">
+              <!-- The 1080x1080 Poster Container to Export -->
+              <div id="poster-canvas" class="poster-canvas">
+              
+                <!-- Forest background (Hills and sky) -->
+                <div class="forest-bg" id="forest-bg">
+                  <!-- SVG hills will be injected here -->
+                </div>
+
+                <!-- Subtle birds flying in the background -->
+                <div class="birds-bg" id="birds-bg">
+                  <!-- SVG birds will be injected here -->
+                </div>
+
+                <!-- Leaves framing the headline -->
+                <div class="leaves-headline-frame" id="leaves-headline-frame">
+                  <!-- Leaf clusters around headline will be injected here -->
+                </div>
+
+                <!-- Main layout container inside the poster -->
+                <div class="poster-content">
+                  <!-- Text Group Top -->
+                  <div class="poster-text-top">
+                    <h1 class="poster-headline" id="live-headline">SAVE TREES</h1>
+                    <h2 class="poster-subheadline" id="live-subheadline">Every Tree Counts, Every Action Matters</h2>
+                  </div>
+
+                  <!-- Central Illustration Area -->
+                  <div class="center-illustration-wrapper">
+                    <!-- The Big Tree SVG -->
+                    <div class="tree-svg-container" id="tree-container">
+                      <!-- Custom SVG Tree will go here -->
+                    </div>
+
+                    <!-- Surrounding Floating Elements (Eco Icons & Saplings) -->
+                    <div class="floating-elements-container" id="floating-elements">
+                      <!-- Icons & Saplings will be placed here -->
+                    </div>
+                  </div>
+
+                  <!-- Text Group Bottom (Body text) -->
+                  <div class="poster-text-bottom">
+                    <p class="poster-body" id="live-body">
+                      Trees provide oxygen, reduce pollution, protect wildlife, and help fight climate change. Plant a tree today to create a greener tomorrow.
+                    </p>
+                  </div>
+
+                  <!-- CTA Banner/Button -->
+                  <div class="poster-cta-wrapper" id="live-cta-container">
+                    <div class="poster-cta-button" id="live-cta">
+                      🌱 Plant a Tree Today!
+                    </div>
+                  </div>
+
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <!-- JavaScript logic -->
+  <script src="script.js"></script>
+</body>
+</html>

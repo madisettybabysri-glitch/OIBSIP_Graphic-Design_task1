@@ -1,0 +1,228 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Plastic-Free Planet Poster Creator</title>
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Lato:ital,wght@0,300;0,400;0,700;1,400&family=Montserrat:wght@700;800;900&family=Open+Sans:wght@400;600;700&family=Poppins:wght@500;600;700&display=swap" rel="stylesheet">
+  <!-- Stylesheets -->
+  <link rel="stylesheet" href="style.css">
+  <!-- html2canvas and jsPDF CDNs -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+</head>
+<body>
+  <div class="app-container">
+    <!-- Header -->
+    <header class="app-header">
+      <div class="header-logo">
+        <svg viewBox="0 0 24 24" width="32" height="32" class="logo-icon">
+          <path fill="#2E7D32" d="M12,2A10,10 0 0,0 2,12A10,10 0 0,0 12,22A10,10 0 0,0 22,12A10,10 0 0,0 12,2M12,4A8,8 0 0,1 20,12C20,13.62 19.5,15.14 18.69,16.4L16.4,12.5C16.8,11.83 17,11.08 17,10.25A5,5 0 0,0 12,5.25C10.75,5.25 9.61,5.7 8.74,6.46L6.5,4.72C7.94,3.64 9.89,3 12,3M12,17.25C13.25,17.25 14.39,16.8 15.26,16.04L17.5,17.78C16.06,18.86 14.11,19.5 12,19.5A8,8 0 0,1 4,12C4,10.38 4.5,8.86 5.31,7.6L7.6,11.5C7.2,12.17 7,12.92 7,13.75A5,5 0 0,0 12,17.25Z" />
+        </svg>
+        <span>EcoPoster <span class="accent">Studio</span></span>
+      </div>
+      <div class="header-title">Campaign Poster Designer</div>
+    </header>
+
+    <!-- Main Workspace -->
+    <main class="app-main">
+      <!-- Left Panel: Workspace (Live Poster Preview) -->
+      <section class="workspace-panel">
+        <div class="panel-header">
+          <h2>Live Preview</h2>
+          <span class="dimensions-badge">1080 × 1080 px</span>
+        </div>
+        <div class="poster-viewport-container">
+          <div class="poster-viewport-wrapper" id="poster-wrapper">
+            <div class="poster-viewport">
+              <!-- The 1080x1080 Poster Container to Export -->
+              <div id="poster-canvas" class="poster-canvas">
+              
+              <!-- Subtle plastic waste fading background (Pollution background) -->
+              <div class="pollution-bg" id="pollution-bg">
+                <!-- SVG elements for faded trash will be injected/styled here -->
+              </div>
+
+              <!-- Organic leaves framing background -->
+              <div class="leaves-frame-bg" id="leaves-frame-bg">
+                <!-- Top-left and top-right subtle leaves -->
+              </div>
+
+              <!-- Main layout container inside the poster -->
+              <div class="poster-content">
+                <!-- Text Group Top -->
+                <div class="poster-text-top">
+                  <h1 class="poster-headline" id="live-headline">PLASTIC-FREE PLANET</h1>
+                  <h2 class="poster-subheadline" id="live-subheadline">Small Changes Today. A Cleaner Earth Tomorrow.</h2>
+                </div>
+
+                <!-- Central Illustration Area -->
+                <div class="center-illustration-wrapper">
+                  <!-- The Earth SVG (with detailed continents and oceans) -->
+                  <div class="earth-svg-container" id="earth-container">
+                    <!-- Custom SVG Earth will go here -->
+                  </div>
+                  
+                  <!-- Waves that curve under the Earth -->
+                  <div class="earth-waves-container" id="earth-waves-container">
+                    <!-- Dynamic waves curving under Earth -->
+                  </div>
+
+                  <!-- Surrounding Floating Elements -->
+                  <div class="floating-elements-container" id="floating-elements">
+                    <!-- Icons will be placed here -->
+                  </div>
+                </div>
+
+                <!-- Text Group Bottom (Body text) -->
+                <div class="poster-text-bottom">
+                  <p class="poster-body" id="live-body">
+                    Plastic pollution is one of the biggest environmental challenges facing our planet. Every year, millions of tons of plastic enter our oceans, harming marine life and polluting ecosystems. By reducing single-use plastics and choosing reusable alternatives, each of us can contribute to building a cleaner, healthier, and more sustainable future.
+                  </p>
+                </div>
+
+                <!-- CTA Banner/Button -->
+                <div class="poster-cta-wrapper" id="live-cta-container">
+                  <div class="poster-cta-button" id="live-cta">
+                    Say No to Plastic • Choose Reusable • Join the Movement Today!
+                  </div>
+                </div>
+
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+      </section>
+
+      <!-- Right Panel: Controls & Customization -->
+      <section class="controls-panel">
+        <div class="panel-header">
+          <h2>Design Controls</h2>
+        </div>
+
+        <div class="control-sections">
+          <!-- Text Customization Section -->
+          <div class="control-section">
+            <h3>Campaign Typography</h3>
+            
+            <div class="control-group">
+              <label for="input-headline">Headline</label>
+              <input type="text" id="input-headline" class="form-control" value="PLASTIC-FREE PLANET" maxlength="25">
+            </div>
+
+            <div class="control-group">
+              <label for="input-subheadline">Subheadline</label>
+              <input type="text" id="input-subheadline" class="form-control" value="Small Changes Today. A Cleaner Earth Tomorrow." maxlength="60">
+            </div>
+
+            <div class="control-group">
+              <label for="input-body">Body Copy</label>
+              <textarea id="input-body" class="form-control" rows="5">Plastic pollution is one of the biggest environmental challenges facing our planet. Every year, millions of tons of plastic enter our oceans, harming marine life and polluting ecosystems. By reducing single-use plastics and choosing reusable alternatives, each of us can contribute to building a cleaner, healthier, and more sustainable future.</textarea>
+            </div>
+
+            <div class="control-group">
+              <label for="input-cta">Call-to-Action (CTA)</label>
+              <input type="text" id="input-cta" class="form-control" value="Say No to Plastic • Choose Reusable • Join the Movement Today!" maxlength="80">
+            </div>
+          </div>
+
+          <!-- Color Customization Section -->
+          <div class="control-section">
+            <h3>Theme Color Palette (Locked)</h3>
+            <div class="palette-display">
+              <div class="color-swatch" style="background-color: #1565C0;" title="Blue (#1565C0)">
+                <span class="color-hex">#1565C0</span>
+                <span class="color-name">Blue</span>
+              </div>
+              <div class="color-swatch" style="background-color: #2E7D32;" title="Green (#2E7D32)">
+                <span class="color-hex">#2E7D32</span>
+                <span class="color-name">Green</span>
+              </div>
+              <div class="color-swatch" style="background-color: #A5D6A7; color: #1565C0;" title="Light Green (#A5D6A7)">
+                <span class="color-hex">#A5D6A7</span>
+                <span class="color-name">L-Green</span>
+              </div>
+              <div class="color-swatch" style="background-color: #FFFFFF; border: 1px solid #ddd; color: #1565C0;" title="White (#FFFFFF)">
+                <span class="color-hex">#FFFFFF</span>
+                <span class="color-name">White</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Elements Visibility Section -->
+          <div class="control-section">
+            <h3>Visual Layer Settings</h3>
+            
+            <div class="checkbox-group">
+              <label class="checkbox-container">
+                <input type="checkbox" id="toggle-pollution" checked>
+                <span class="checkmark"></span>
+                Show Background Plastic Waste (Fading Pollution)
+              </label>
+            </div>
+
+            <div class="checkbox-group">
+              <label class="checkbox-container">
+                <input type="checkbox" id="toggle-turtle" checked>
+                <span class="checkmark"></span>
+                Show Sea Turtle & Ocean Waves
+              </label>
+            </div>
+
+            <div class="checkbox-group">
+              <label class="checkbox-container">
+                <input type="checkbox" id="toggle-reusables" checked>
+                <span class="checkmark"></span>
+                Show Reusable Bag & Reusable Bottle
+              </label>
+            </div>
+
+            <div class="checkbox-group">
+              <label class="checkbox-container">
+                <input type="checkbox" id="toggle-leaves" checked>
+                <span class="checkmark"></span>
+                Show Eco Leaves & Vines
+              </label>
+            </div>
+
+            <div class="checkbox-group">
+              <label class="checkbox-container">
+                <input type="checkbox" id="toggle-recycling" checked>
+                <span class="checkmark"></span>
+                Show Recycling Symbols
+              </label>
+            </div>
+          </div>
+
+          <!-- Export Actions -->
+          <div class="control-section export-section">
+            <h3>Export Campaign Material</h3>
+            <div class="export-buttons">
+              <button id="btn-export-png" class="btn btn-primary btn-export">
+                <svg width="18" height="18" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="2">
+                  <path d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4"></path>
+                </svg>
+                Download High-Res PNG
+              </button>
+              <button id="btn-export-pdf" class="btn btn-secondary btn-export">
+                <svg width="18" height="18" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="2">
+                  <path d="M12 10v6m0 0l-3-3m3 3l3-3m2 8H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"></path>
+                </svg>
+                Export High-Res PDF
+              </button>
+            </div>
+            <p class="export-note">PNG matches the official 1080 × 1080 px social media size. PDF provides a high-quality print version.</p>
+          </div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <!-- JavaScript logic -->
+  <script src="script.js"></script>
+</body>
+</html>

@@ -1,0 +1,666 @@
+/* ==========================================================================
+   EcoPoster Studio CSS - Clean, Modern, Premium UI
+   ========================================================================== */
+
+/* Design Tokens & Variables for Editor UI */
+:root {
+  --font-headline: 'Montserrat', sans-serif;
+  --font-subheadline: 'Poppins', sans-serif;
+  --font-body: 'Open Sans', sans-serif;
+
+  /* App Editor Colors (Modern Blue-Gray theme) */
+  --bg-app: #f4f6f9;
+  --bg-sidebar: #ffffff;
+  --text-main: #2c3e50;
+  --text-muted: #7f8c8d;
+  --border-color: #e2e8f0;
+  --accent-ui: #1565C0;
+  --accent-ui-hover: #0d47a1;
+  --card-shadow: 0 10px 30px rgba(0, 0, 0, 0.04);
+  --input-focus: #e3f2fd;
+  
+  /* Poster Colors (Locked Palette) */
+  --poster-green: #2E7D32;
+  --poster-blue: #1565C0;
+  --poster-white: #FFFFFF;
+  --poster-light-green: #A5D6A7;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: 'Open Sans', sans-serif;
+  background-color: var(--bg-app);
+  color: var(--text-main);
+  line-height: 1.5;
+  height: 100vh;
+  overflow: hidden;
+}
+
+/* App Layout */
+.app-container {
+  display: flex;
+  flex-direction: column;
+  height: 100vh;
+}
+
+/* Header */
+.app-header {
+  height: 70px;
+  background-color: #ffffff;
+  border-bottom: 1px solid var(--border-color);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 0 30px;
+  z-index: 10;
+}
+
+.header-logo {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-family: var(--font-headline);
+  font-weight: 800;
+  font-size: 22px;
+  color: var(--poster-blue);
+  letter-spacing: -0.5px;
+}
+
+.header-logo .accent {
+  color: var(--poster-green);
+}
+
+.header-logo svg {
+  animation: rotateLogo 20s linear infinite;
+}
+
+@keyframes rotateLogo {
+  100% { transform: rotate(360deg); }
+}
+
+.header-title {
+  font-family: var(--font-subheadline);
+  font-weight: 600;
+  font-size: 16px;
+  color: var(--text-muted);
+  background-color: var(--bg-app);
+  padding: 6px 16px;
+  border-radius: 20px;
+}
+
+/* Main Split Screen Workspace */
+.app-main {
+  display: flex;
+  flex: 1;
+  overflow: hidden;
+  height: calc(100vh - 70px);
+}
+
+/* Left Panel: Workspace (Preview) */
+.workspace-panel {
+  flex: 1.2;
+  display: flex;
+  flex-direction: column;
+  border-right: 1px solid var(--border-color);
+  background-color: #eaeff4;
+  overflow: hidden;
+}
+
+.panel-header {
+  padding: 18px 25px;
+  border-bottom: 1px solid var(--border-color);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  background-color: #ffffff;
+}
+
+.panel-header h2 {
+  font-family: var(--font-subheadline);
+  font-size: 18px;
+  font-weight: 700;
+  color: #1e293b;
+}
+
+.dimensions-badge {
+  font-size: 12px;
+  font-weight: 600;
+  background-color: var(--accent-ui);
+  color: #ffffff;
+  padding: 4px 12px;
+  border-radius: 12px;
+  letter-spacing: 0.5px;
+}
+
+.poster-viewport-container {
+  flex: 1;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 30px;
+  position: relative;
+  overflow: hidden;
+}
+
+.poster-viewport-wrapper {
+  width: calc(1080px * var(--preview-scale, 1));
+  height: calc(1080px * var(--preview-scale, 1));
+  flex-shrink: 0;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  transition: width 0.15s ease, height 0.15s ease;
+}
+
+.poster-viewport {
+  width: 1080px;
+  height: 1080px;
+  flex-shrink: 0;
+  transform: scale(var(--preview-scale, 1));
+  transform-origin: center center;
+  box-shadow: 0 25px 60px rgba(0,0,0,0.15);
+  border-radius: 4px;
+  overflow: hidden;
+}
+
+/* ==========================================================================
+   1080x1080 Poster Canvas Styles (Strictly using 4 Colors inside)
+   ========================================================================== */
+.poster-canvas {
+  position: relative;
+  width: 1080px;
+  height: 1080px;
+  background-color: var(--poster-white);
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  align-items: center;
+  padding: 70px 50px 70px 50px;
+  box-sizing: border-box;
+}
+
+/* Background elements */
+.pollution-bg {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 1;
+  pointer-events: none;
+}
+
+.leaves-frame-bg {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 2;
+  pointer-events: none;
+}
+
+.poster-content {
+  position: relative;
+  z-index: 3;
+  width: 100%;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  align-items: center;
+}
+
+/* Typography Container Styles */
+.poster-text-top {
+  text-align: center;
+  width: 100%;
+}
+
+.poster-headline {
+  font-family: 'Montserrat', sans-serif;
+  font-weight: 900;
+  font-size: 78px;
+  line-height: 1.05;
+  color: var(--poster-blue);
+  margin: 0;
+  letter-spacing: -2px;
+  text-align: center;
+  word-spacing: 2px;
+}
+
+.poster-subheadline {
+  font-family: 'Poppins', sans-serif;
+  font-weight: 600;
+  font-size: 26px;
+  line-height: 1.4;
+  color: var(--poster-green);
+  margin: 18px 0 0 0;
+  letter-spacing: 0.5px;
+  text-align: center;
+}
+
+/* Center Illustration Wrapper */
+.center-illustration-wrapper {
+  position: relative;
+  width: 440px;
+  height: 440px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  margin: 10px 0;
+}
+
+.earth-svg-container {
+  width: 320px;
+  height: 320px;
+  z-index: 10;
+  position: relative;
+}
+
+.earth-waves-container {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 5;
+  pointer-events: none;
+}
+
+/* Floating icons around the Earth */
+.floating-elements-container {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 12;
+  pointer-events: none;
+}
+
+.floating-icon {
+  position: absolute;
+  width: 75px;
+  height: 75px;
+  filter: drop-shadow(0 4px 8px rgba(0,0,0,0.06));
+}
+
+/* Specific positioning around Earth (440px box) */
+.floating-icon.bag {
+  top: 25px;
+  right: -5px;
+  transform: rotate(10deg);
+}
+
+.floating-icon.bottle {
+  bottom: 60px;
+  right: -25px;
+  transform: rotate(15deg);
+}
+
+.floating-icon.turtle {
+  bottom: 80px;
+  left: -25px;
+  transform: rotate(-15deg);
+}
+
+.floating-icon.recycle {
+  top: 30px;
+  left: -5px;
+  transform: rotate(-10deg);
+}
+
+.floating-icon.fish {
+  bottom: -15px;
+  left: 120px;
+  transform: rotate(5deg);
+}
+
+.floating-icon.leaf-1 {
+  top: -15px;
+  left: 185px;
+  width: 60px;
+  height: 60px;
+}
+
+/* Poster Bottom Area */
+.poster-text-bottom {
+  text-align: center;
+  width: 100%;
+  max-width: 900px;
+  margin: 15px 0;
+}
+
+.poster-body {
+  font-family: 'Open Sans', sans-serif;
+  font-weight: 600;
+  font-size: 20px;
+  line-height: 1.65;
+  color: var(--poster-blue);
+  text-align: center;
+  margin: 0;
+}
+
+.poster-cta-wrapper {
+  width: 100%;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.poster-cta-button {
+  background-color: var(--poster-green);
+  color: var(--poster-white);
+  font-family: 'Montserrat', sans-serif;
+  font-weight: 700;
+  font-size: 20px;
+  line-height: 1;
+  padding: 22px 50px;
+  border-radius: 50px;
+  text-transform: uppercase;
+  letter-spacing: 0.75px;
+  text-align: center;
+  display: inline-block;
+  box-shadow: 0 8px 20px rgba(46, 125, 50, 0.25);
+  border: 4px solid var(--poster-white);
+  box-sizing: border-box;
+}
+
+/* ==========================================================================
+   Right Panel: Editor Sidebar UI Styles
+   ========================================================================== */
+.controls-panel {
+  width: 440px;
+  background-color: var(--bg-sidebar);
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+
+.controls-panel .panel-header {
+  border-bottom: 1px solid var(--border-color);
+  background-color: #ffffff;
+}
+
+.control-sections {
+  flex: 1;
+  overflow-y: auto;
+  padding: 25px;
+  display: flex;
+  flex-direction: column;
+  gap: 25px;
+}
+
+.control-section {
+  background-color: #ffffff;
+  border: 1px solid var(--border-color);
+  border-radius: 12px;
+  padding: 20px;
+  box-shadow: var(--card-shadow);
+}
+
+.control-section h3 {
+  font-family: var(--font-subheadline);
+  font-size: 15px;
+  font-weight: 700;
+  color: #1e293b;
+  margin-bottom: 15px;
+  border-bottom: 2px solid #f1f5f9;
+  padding-bottom: 8px;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+.control-group {
+  margin-bottom: 15px;
+}
+
+.control-group:last-child {
+  margin-bottom: 0;
+}
+
+.control-group label {
+  display: block;
+  font-size: 13px;
+  font-weight: 600;
+  color: #64748b;
+  margin-bottom: 6px;
+}
+
+.form-control {
+  width: 100%;
+  padding: 10px 14px;
+  border: 1.5px solid var(--border-color);
+  border-radius: 8px;
+  font-family: inherit;
+  font-size: 14px;
+  color: var(--text-main);
+  background-color: #f8fafc;
+  transition: all 0.2s ease;
+}
+
+.form-control:focus {
+  outline: none;
+  border-color: var(--accent-ui);
+  background-color: #ffffff;
+  box-shadow: 0 0 0 3px var(--input-focus);
+}
+
+textarea.form-control {
+  resize: vertical;
+  min-height: 90px;
+  line-height: 1.5;
+}
+
+/* Palette Display Styles */
+.palette-display {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 10px;
+}
+
+.color-swatch {
+  height: 75px;
+  border-radius: 8px;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  padding: 8px;
+  color: #ffffff;
+  font-size: 10px;
+  font-weight: 700;
+  position: relative;
+  overflow: hidden;
+  box-shadow: 0 4px 6px rgba(0,0,0,0.03);
+}
+
+.color-hex {
+  opacity: 0.95;
+  font-family: monospace;
+}
+
+.color-name {
+  font-size: 11px;
+  opacity: 0.75;
+}
+
+/* Checkbox Layer Control Styles */
+.checkbox-group {
+  margin-bottom: 12px;
+}
+
+.checkbox-group:last-child {
+  margin-bottom: 0;
+}
+
+.checkbox-container {
+  display: flex;
+  align-items: center;
+  position: relative;
+  padding-left: 30px;
+  cursor: pointer;
+  font-size: 13.5px;
+  font-weight: 600;
+  color: #475569;
+  user-select: none;
+  min-height: 20px;
+}
+
+.checkbox-container input {
+  position: absolute;
+  opacity: 0;
+  cursor: pointer;
+  height: 0;
+  width: 0;
+}
+
+.checkmark {
+  position: absolute;
+  top: 0;
+  left: 0;
+  height: 20px;
+  width: 20px;
+  background-color: #f1f5f9;
+  border: 1.5px solid var(--border-color);
+  border-radius: 6px;
+  transition: all 0.2s ease;
+}
+
+.checkbox-container:hover input ~ .checkmark {
+  background-color: #e2e8f0;
+}
+
+.checkbox-container input:checked ~ .checkmark {
+  background-color: var(--poster-green);
+  border-color: var(--poster-green);
+}
+
+.checkmark:after {
+  content: "";
+  position: absolute;
+  display: none;
+}
+
+.checkbox-container input:checked ~ .checkmark:after {
+  display: block;
+}
+
+.checkbox-container .checkmark:after {
+  left: 6px;
+  top: 2px;
+  width: 5px;
+  height: 10px;
+  border: solid white;
+  border-width: 0 2px 2px 0;
+  transform: rotate(45deg);
+}
+
+/* Export Buttons Section */
+.export-section {
+  background: linear-gradient(135deg, #ffffff, #f7fafc);
+  border: 1.5px solid var(--border-color);
+}
+
+.export-buttons {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  margin-bottom: 12px;
+}
+
+.btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 12px 20px;
+  border-radius: 8px;
+  font-family: var(--font-subheadline);
+  font-size: 14px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  border: none;
+}
+
+.btn-primary {
+  background-color: var(--poster-green);
+  color: #ffffff;
+  box-shadow: 0 4px 10px rgba(46, 125, 50, 0.2);
+}
+
+.btn-primary:hover {
+  background-color: #235e26;
+  box-shadow: 0 6px 14px rgba(46, 125, 50, 0.3);
+  transform: translateY(-1px);
+}
+
+.btn-secondary {
+  background-color: var(--poster-blue);
+  color: #ffffff;
+  box-shadow: 0 4px 10px rgba(21, 101, 192, 0.15);
+}
+
+.btn-secondary:hover {
+  background-color: #0d47a1;
+  box-shadow: 0 6px 14px rgba(21, 101, 192, 0.25);
+  transform: translateY(-1px);
+}
+
+.btn:active {
+  transform: translateY(0);
+}
+
+.export-note {
+  font-size: 11px;
+  color: var(--text-muted);
+  text-align: center;
+  line-height: 1.4;
+}
+
+/* Scrollbar styling */
+.control-sections::-webkit-scrollbar {
+  width: 6px;
+}
+
+.control-sections::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.control-sections::-webkit-scrollbar-thumb {
+  background: #cbd5e1;
+  border-radius: 4px;
+}
+
+.control-sections::-webkit-scrollbar-thumb:hover {
+  background: #94a3b8;
+}
+
+/* Custom Micro-Animations for UI */
+.form-control, .btn, .checkbox-container {
+  transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+/* Print/PDF Export Helper Stylesheet Override */
+@media print {
+  body * {
+    visibility: hidden;
+  }
+  #poster-canvas, #poster-canvas * {
+    visibility: visible;
+  }
+  #poster-canvas {
+    position: absolute;
+    left: 0;
+    top: 0;
+    width: 1080px;
+    height: 1080px;
+  }
+}
